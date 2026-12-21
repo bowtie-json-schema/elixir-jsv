@@ -6,7 +6,7 @@ WORKDIR /opt/app
 RUN mix local.hex --force && mix local.rebar --force
 
 # Install and compile dependencies
-COPY mix.exs mix.exs
+COPY mix.exs mix.lock ./
 RUN mix deps.get && mix deps.compile
 
 # Copy the actual code
